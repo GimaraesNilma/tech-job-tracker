@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Job Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Tech Job Tracker</h1>
+    <p>Organize suas candidaturas e calcule sua compatibilidade com cada vaga.</p>
+  </header>
+
+  <main class="container">
+    <!-- Minhas Skills -->
+    <section class="card">
+      <h2>Minhas Skills</h2>
+      <p class="subtitle">Separe por vírgula (ex: HTML, CSS, JavaScript, Git)</p>
+      <div class="inline-form">
+        <input type="text" id="my-skills-input" placeholder="Ex: HTML, CSS, JavaScript, Python, SQL" />
+        <button id="save-skills-btn" class="btn-secondary">Salvar Skills</button>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Total de Vagas</span>
+        <strong id="stat-total">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Aplicadas</span>
+        <strong id="stat-applied">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Entrevistas</span>
+        <strong id="stat-interview">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Match Médio</span>
+        <strong id="stat-avg-match">0%</strong>
+      </div>
+    </section>
+
+    <!-- Cadastro de Vaga -->
+    <section class="card">
+      <h2>Nova Vaga</h2>
+      <form id="job-form" class="job-form">
+        <input type="text" id="company" placeholder="Empresa" required />
+        <input type="text" id="role" placeholder="Cargo (ex: Dev Front-end Jr)" required />
+        <select id="modality">
+          <option value="Remoto">Remoto</option>
+          <option value="Híbrido">Híbrido</option>
+          <option value="Presencial">Presencial</option>
+        </select>
+        <select id="status">
+          <option value="Salva">Salva</option>
+          <option value="Aplicada">Aplicada</option>
+          <option value="Entrevista">Entrevista</option>
+          <option value="Recusada">Recusada</option>
+          <option value="Proposta">Proposta</option>
+        </select>
+        <input type="url" id="link" placeholder="Link da vaga (opcional)" />
+        <input type="text" id="requirements" placeholder="Requisitos separados por vírgula (ex: HTML, CSS, React, Git)" required />
+        <button type="submit" class="btn-primary">Adicionar Vaga</button>
+      </form>
+    </section>
+
+    <!-- Filtros e Lista -->
+    <section class="card">
+      <div class="list-header">
+        <h2>Vagas Cadastradas</h2>
+        <div class="filters">
+          <input type="text" id="search-input" placeholder="Buscar empresa ou cargo..." />
+          <select id="filter-status">
+            <option value="Todas">Todos os status</option>
+            <option value="Salva">Salva</option>
+            <option value="Aplicada">Aplicada</option>
+            <option value="Entrevista">Entrevista</option>
+            <option value="Recusada">Recusada</option>
+            <option value="Proposta">Proposta</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="jobs-list" class="jobs-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
